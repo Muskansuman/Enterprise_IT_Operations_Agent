@@ -1,0 +1,12 @@
+[
+  {"asset_id": "LT-5001", "device_type": "laptop", "model": "SynthBook 14", "status": "active", "assigned_to": "E1001", "os": "Windows 11", "compliance": "compliant", "applications": {"GlobalVPN": "certificate_expired", "MailClient": "ok"}},
+  {"asset_id": "LT-5002", "device_type": "laptop", "model": "SynthBook 14", "status": "active", "assigned_to": "E1002", "os": "macOS 15", "compliance": "compliant", "applications": {"GlobalVPN": "ok", "MailClient": "ok"}},
+  {"asset_id": "LT-5003", "device_type": "laptop", "model": "SynthBook 16", "status": "locked", "assigned_to": "E1003", "os": "Windows 11", "compliance": "non_compliant", "applications": {"GlobalVPN": "blocked", "MailClient": "ok"}},
+  {"asset_id": "LT-5004", "device_type": "laptop", "model": "SynthBook 16", "status": "active", "assigned_to": "E1004", "os": "Ubuntu 24.04", "compliance": "non_compliant", "applications": {"GlobalVPN": "client_outdated", "MailClient": "ok"}},
+  {"asset_id": "LT-5005", "device_type": "laptop", "model": "SynthBook 14", "status": "retired", "assigned_to": "E1005", "os": "Windows 11", "compliance": "unknown", "applications": {"GlobalVPN": "not_installed"}},
+  {"asset_id": "LT-5006", "device_type": "laptop", "model": "SynthBook 14", "status": "active", "assigned_to": "E1006", "os": "Windows 11", "compliance": "compliant", "applications": {"GlobalVPN": "ok", "MailClient": "sync_error"}},
+  {"asset_id": "PH-7001", "device_type": "phone", "model": "SynthPhone 9", "status": "active", "assigned_to": "E1001", "os": "Android 16", "compliance": "compliant", "applications": {"MailClient": "ok"}},
+  {"asset_id": "LT-5201", "device_type": "laptop", "model": "SynthBook 16", "status": "active", "assigned_to": "E2001", "os": "Windows 11", "compliance": "compliant", "applications": {"GlobalVPN": "ok"}},
+  {"asset_id": "LT-5202", "device_type": "laptop", "model": "SynthBook 16", "status": "active", "assigned_to": "E2002", "os": "macOS 15", "compliance": "compliant", "applications": {"GlobalVPN": "ok"}},
+  {"asset_id": "LT-5301", "device_type": "laptop", "model": "SynthBook 14", "status": "active", "assigned_to": "E3001", "os": "Windows 11", "compliance": "compliant", "applications": {"GlobalVPN": "ok"}}
+]

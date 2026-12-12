@@ -1,0 +1,9 @@
+PREFIX ex: <https://example.org/itops#>
+SELECT ?policyId ?title ?effectiveDate ?category WHERE {
+  ?app ex:appName ?appName ;
+       ex:governedBy ?policy ;
+       ex:ticketCategory ?category .
+  ?policy ex:policyId ?policyId ;
+          ex:title ?title ;
+          ex:effectiveDate ?effectiveDate .
+}

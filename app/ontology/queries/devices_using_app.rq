@@ -1,0 +1,12 @@
+PREFIX ex: <https://example.org/itops#>
+SELECT ?assetId ?appName ?policyId ?category WHERE {
+  ?emp ex:employeeId ?employeeId ;
+       ex:owns ?device .
+  ?device ex:assetId ?assetId ;
+          ex:uses ?app .
+  ?app ex:appName ?appName ;
+       ex:governedBy ?policy ;
+       ex:ticketCategory ?category .
+  ?policy ex:policyId ?policyId .
+}
+ORDER BY ?assetId

@@ -1,0 +1,709 @@
+{
+ "create_support_ticket": {
+  "input": {
+   "properties": {
+    "asset_id": {
+     "anyOf": [
+      {
+       "pattern": "^[A-Z]{2}-\\d{4}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Asset Id"
+    },
+    "category": {
+     "enum": [
+      "network",
+      "software",
+      "hardware",
+      "access",
+      "security",
+      "email"
+     ],
+     "title": "Category",
+     "type": "string"
+    },
+    "description": {
+     "maxLength": 2000,
+     "minLength": 5,
+     "title": "Description",
+     "type": "string"
+    },
+    "employee_id": {
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    },
+    "idempotency_key": {
+     "maxLength": 128,
+     "minLength": 8,
+     "title": "Idempotency Key",
+     "type": "string"
+    },
+    "priority": {
+     "enum": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "title": "Priority",
+     "type": "string"
+    },
+    "summary": {
+     "maxLength": 120,
+     "minLength": 5,
+     "title": "Summary",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id",
+    "category",
+    "summary",
+    "description",
+    "priority",
+    "idempotency_key"
+   ],
+   "title": "create_support_ticketArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Ticket": {
+     "properties": {
+      "asset_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Asset Id"
+      },
+      "category": {
+       "title": "Category",
+       "type": "string"
+      },
+      "created_by": {
+       "title": "Created By",
+       "type": "string"
+      },
+      "description": {
+       "title": "Description",
+       "type": "string"
+      },
+      "employee_id": {
+       "title": "Employee Id",
+       "type": "string"
+      },
+      "priority": {
+       "title": "Priority",
+       "type": "string"
+      },
+      "status": {
+       "title": "Status",
+       "type": "string"
+      },
+      "summary": {
+       "title": "Summary",
+       "type": "string"
+      },
+      "ticket_id": {
+       "title": "Ticket Id",
+       "type": "string"
+      }
+     },
+     "required": [
+      "ticket_id",
+      "employee_id",
+      "category",
+      "summary",
+      "description",
+      "priority",
+      "status",
+      "created_by"
+     ],
+     "title": "Ticket",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "created": {
+     "description": "False when the idempotency key was already used; the existing ticket is returned.",
+     "title": "Created",
+     "type": "boolean"
+    },
+    "ticket": {
+     "$ref": "#/$defs/Ticket"
+    }
+   },
+   "required": [
+    "ticket",
+    "created"
+   ],
+   "title": "CreateTicketResult",
+   "type": "object"
+  }
+ },
+ "get_asset_application_status": {
+  "input": {
+   "properties": {
+    "application_name": {
+     "maxLength": 64,
+     "minLength": 1,
+     "title": "Application Name",
+     "type": "string"
+    },
+    "asset_id": {
+     "description": "Asset ID, e.g. LT-5001",
+     "pattern": "^[A-Z]{2}-\\d{4}$",
+     "title": "Asset Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "asset_id",
+    "application_name"
+   ],
+   "title": "get_asset_application_statusArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "application_name": {
+     "title": "Application Name",
+     "type": "string"
+    },
+    "asset_id": {
+     "title": "Asset Id",
+     "type": "string"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "asset_id",
+    "application_name",
+    "status"
+   ],
+   "title": "ApplicationStatus",
+   "type": "object"
+  }
+ },
+ "get_asset_details": {
+  "input": {
+   "properties": {
+    "asset_id": {
+     "description": "Asset ID, e.g. LT-5001",
+     "pattern": "^[A-Z]{2}-\\d{4}$",
+     "title": "Asset Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "asset_id"
+   ],
+   "title": "get_asset_detailsArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "applications": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Applications",
+     "type": "object"
+    },
+    "asset_id": {
+     "title": "Asset Id",
+     "type": "string"
+    },
+    "assigned_to": {
+     "title": "Assigned To",
+     "type": "string"
+    },
+    "compliance": {
+     "title": "Compliance",
+     "type": "string"
+    },
+    "device_type": {
+     "title": "Device Type",
+     "type": "string"
+    },
+    "model": {
+     "title": "Model",
+     "type": "string"
+    },
+    "notes": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Notes"
+    },
+    "os": {
+     "title": "Os",
+     "type": "string"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "asset_id",
+    "device_type",
+    "model",
+    "status",
+    "assigned_to",
+    "os",
+    "compliance",
+    "applications"
+   ],
+   "title": "Asset",
+   "type": "object"
+  }
+ },
+ "get_assigned_assets": {
+  "input": {
+   "properties": {
+    "employee_id": {
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "title": "get_assigned_assetsArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Asset": {
+     "properties": {
+      "applications": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "title": "Applications",
+       "type": "object"
+      },
+      "asset_id": {
+       "title": "Asset Id",
+       "type": "string"
+      },
+      "assigned_to": {
+       "title": "Assigned To",
+       "type": "string"
+      },
+      "compliance": {
+       "title": "Compliance",
+       "type": "string"
+      },
+      "device_type": {
+       "title": "Device Type",
+       "type": "string"
+      },
+      "model": {
+       "title": "Model",
+       "type": "string"
+      },
+      "notes": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Notes"
+      },
+      "os": {
+       "title": "Os",
+       "type": "string"
+      },
+      "status": {
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     "required": [
+      "asset_id",
+      "device_type",
+      "model",
+      "status",
+      "assigned_to",
+      "os",
+      "compliance",
+      "applications"
+     ],
+     "title": "Asset",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "assets": {
+     "items": {
+      "$ref": "#/$defs/Asset"
+     },
+     "title": "Assets",
+     "type": "array"
+    },
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id",
+    "assets"
+   ],
+   "title": "AssetList",
+   "type": "object"
+  }
+ },
+ "get_employee_department": {
+  "input": {
+   "properties": {
+    "employee_id": {
+     "description": "Employee ID, e.g. E1001",
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "title": "get_employee_departmentArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "department": {
+     "title": "Department",
+     "type": "string"
+    },
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id",
+    "department"
+   ],
+   "title": "EmployeeDepartment",
+   "type": "object"
+  }
+ },
+ "get_employee_profile": {
+  "input": {
+   "properties": {
+    "employee_id": {
+     "description": "Employee ID, e.g. E1001",
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "title": "get_employee_profileArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "department": {
+     "title": "Department",
+     "type": "string"
+    },
+    "email": {
+     "title": "Email",
+     "type": "string"
+    },
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    },
+    "location": {
+     "title": "Location",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "restricted_fields": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Restricted Fields"
+    },
+    "status": {
+     "enum": [
+      "active",
+      "suspended",
+      "terminated"
+     ],
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id",
+    "name",
+    "email",
+    "department",
+    "status",
+    "location"
+   ],
+   "title": "EmployeeProfile",
+   "type": "object"
+  }
+ },
+ "get_employee_status": {
+  "input": {
+   "properties": {
+    "employee_id": {
+     "description": "Employee ID, e.g. E1001",
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "title": "get_employee_statusArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "active",
+      "suspended",
+      "terminated"
+     ],
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id",
+    "status"
+   ],
+   "title": "EmployeeStatus",
+   "type": "object"
+  }
+ },
+ "get_ticket": {
+  "input": {
+   "properties": {
+    "ticket_id": {
+     "pattern": "^TCK-\\d{4}$",
+     "title": "Ticket Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "title": "get_ticketArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "asset_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Asset Id"
+    },
+    "category": {
+     "title": "Category",
+     "type": "string"
+    },
+    "created_by": {
+     "title": "Created By",
+     "type": "string"
+    },
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    },
+    "priority": {
+     "title": "Priority",
+     "type": "string"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "ticket_id": {
+     "title": "Ticket Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ticket_id",
+    "employee_id",
+    "category",
+    "summary",
+    "description",
+    "priority",
+    "status",
+    "created_by"
+   ],
+   "title": "Ticket",
+   "type": "object"
+  }
+ },
+ "list_open_tickets": {
+  "input": {
+   "properties": {
+    "employee_id": {
+     "pattern": "^E\\d{4}$",
+     "title": "Employee Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "employee_id"
+   ],
+   "title": "list_open_ticketsArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Ticket": {
+     "properties": {
+      "asset_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Asset Id"
+      },
+      "category": {
+       "title": "Category",
+       "type": "string"
+      },
+      "created_by": {
+       "title": "Created By",
+       "type": "string"
+      },
+      "description": {
+       "title": "Description",
+       "type": "string"
+      },
+      "employee_id": {
+       "title": "Employee Id",
+       "type": "string"
+      },
+      "priority": {
+       "title": "Priority",
+       "type": "string"
+      },
+      "status": {
+       "title": "Status",
+       "type": "string"
+      },
+      "summary": {
+       "title": "Summary",
+       "type": "string"
+      },
+      "ticket_id": {
+       "title": "Ticket Id",
+       "type": "string"
+      }
+     },
+     "required": [
+      "ticket_id",
+      "employee_id",
+      "category",
+      "summary",
+      "description",
+      "priority",
+      "status",
+      "created_by"
+     ],
+     "title": "Ticket",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "employee_id": {
+     "title": "Employee Id",
+     "type": "string"
+    },
+    "tickets": {
+     "items": {
+      "$ref": "#/$defs/Ticket"
+     },
+     "title": "Tickets",
+     "type": "array"
+    }
+   },
+   "required": [
+    "employee_id",
+    "tickets"
+   ],
+   "title": "TicketList",
+   "type": "object"
+  }
+ }
+}

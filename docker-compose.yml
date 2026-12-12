@@ -1,0 +1,45 @@
+# Local infrastructure. The agent itself runs without any of these (dev auth,
+# in-process MCP servers, SQLite checkpoints); start them to exercise the
+# Keycloak, PostgreSQL and Temporal integrations.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: itops
+      POSTGRES_PASSWORD: itops-dev-only
+      POSTGRES_DB: itops
+    ports: ["5432:5432"]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-dev-only
+    volumes:
+      - ./infra/keycloak/itops-realm.json:/opt/keycloak/data/import/itops-realm.json:ro
+    ports: ["8080:8080"]
+
+  temporal:
+    image: temporalio/auto-setup:1.24
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: itops
+      POSTGRES_PWD: itops-dev-only
+      POSTGRES_SEEDS: postgres
+    depends_on: [postgres]
+    ports: ["7233:7233"]
+
+  temporal-ui:
+    image: temporalio/ui:2.26.2
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    depends_on: [temporal]
+    ports: ["8088:8080"]
+
+  api:
+    build: { context: ., dockerfile: infra/docker/Dockerfile }
+    env_file: .env
+    ports: ["8000:8000"]
+    profiles: ["app"]

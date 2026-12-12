@@ -1,0 +1,35 @@
+{
+  "realm": "itops",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {"name": "employee"}, {"name": "it_support"}, {"name": "it_admin"}, {"name": "auditor"}
+    ]
+  },
+  "clientScopes": [
+    {"name": "employee:read:self", "protocol": "openid-connect"},
+    {"name": "employee:read:any", "protocol": "openid-connect"},
+    {"name": "asset:read:self", "protocol": "openid-connect"},
+    {"name": "asset:read:any", "protocol": "openid-connect"},
+    {"name": "ticket:read:self", "protocol": "openid-connect"},
+    {"name": "ticket:read:any", "protocol": "openid-connect"},
+    {"name": "ticket:create:self", "protocol": "openid-connect"},
+    {"name": "ticket:create:any", "protocol": "openid-connect"},
+    {"name": "kb:read", "protocol": "openid-connect"},
+    {"name": "kb:read:restricted", "protocol": "openid-connect"},
+    {"name": "audit:read", "protocol": "openid-connect"}
+  ],
+  "clients": [
+    {"clientId": "itops-agent", "publicClient": true, "standardFlowEnabled": true,
+     "directAccessGrantsEnabled": true, "redirectUris": ["http://localhost:8000/*"]},
+    {"clientId": "itops-mcp", "bearerOnly": true}
+  ],
+  "users": [
+    {"username": "E1001", "enabled": true, "realmRoles": ["employee"],
+     "credentials": [{"type": "password", "value": "dev-only-change-me", "temporary": true}]},
+    {"username": "E2001", "enabled": true, "realmRoles": ["employee", "it_support"],
+     "credentials": [{"type": "password", "value": "dev-only-change-me", "temporary": true}]},
+    {"username": "E3001", "enabled": true, "realmRoles": ["auditor"],
+     "credentials": [{"type": "password", "value": "dev-only-change-me", "temporary": true}]}
+  ]
+}

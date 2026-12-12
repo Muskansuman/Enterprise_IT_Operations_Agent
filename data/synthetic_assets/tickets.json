@@ -1,0 +1,5 @@
+[
+  {"ticket_id": "TCK-0001", "employee_id": "E1002", "category": "email", "summary": "Mailbox quota warning", "description": "Synthetic seed ticket.", "priority": "low", "status": "open", "asset_id": null, "created_by": "E1002"},
+  {"ticket_id": "TCK-0002", "employee_id": "E1006", "category": "email", "summary": "Mail client sync error", "description": "Synthetic seed ticket.", "priority": "medium", "status": "open", "asset_id": "LT-5006", "created_by": "E1006"},
+  {"ticket_id": "TCK-0003", "employee_id": "E1001", "category": "hardware", "summary": "Docking station flicker", "description": "Synthetic seed ticket.", "priority": "low", "status": "closed", "asset_id": "LT-5001", "created_by": "E1001"}
+]

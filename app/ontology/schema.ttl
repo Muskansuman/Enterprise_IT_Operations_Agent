@@ -1,0 +1,40 @@
+@prefix ex:   <https://example.org/itops#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/itops> a owl:Ontology ;
+    rdfs:label "Enterprise IT Operations ontology (synthetic)" ;
+    owl:versionInfo "1.0" .
+
+ex:Employee      a owl:Class ; rdfs:label "Employee" .
+ex:Department    a owl:Class ; rdfs:label "Department" .
+ex:Device        a owl:Class ; rdfs:label "Device" .
+ex:Laptop        a owl:Class ; rdfs:subClassOf ex:Device .
+ex:Phone         a owl:Class ; rdfs:subClassOf ex:Device .
+ex:Application   a owl:Class ; rdfs:label "Application" .
+ex:Policy        a owl:Class ; rdfs:label "Policy" .
+ex:SupportTicket a owl:Class ; rdfs:label "Support ticket" .
+
+ex:owns        a owl:ObjectProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Device .
+ex:ownedBy     a owl:ObjectProperty ; owl:inverseOf ex:owns .
+ex:uses        a owl:ObjectProperty ; rdfs:domain ex:Device ; rdfs:range ex:Application .
+ex:governedBy  a owl:ObjectProperty ; rdfs:domain ex:Application ; rdfs:range ex:Policy .
+ex:belongsTo   a owl:ObjectProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Department .
+ex:reportedBy  a owl:ObjectProperty ; rdfs:domain ex:SupportTicket ; rdfs:range ex:Employee .
+ex:concerns    a owl:ObjectProperty ; rdfs:domain ex:SupportTicket ; rdfs:range ex:Device .
+ex:supersedes  a owl:ObjectProperty ; rdfs:domain ex:Policy ; rdfs:range ex:Policy .
+
+ex:employeeId    a owl:DatatypeProperty ; rdfs:domain ex:Employee ; rdfs:range xsd:string .
+ex:assetId       a owl:DatatypeProperty ; rdfs:domain ex:Device ; rdfs:range xsd:string .
+ex:appName       a owl:DatatypeProperty ; rdfs:domain ex:Application ; rdfs:range xsd:string .
+ex:policyId      a owl:DatatypeProperty ; rdfs:domain ex:Policy ; rdfs:range xsd:string .
+ex:title         a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:effectiveDate a owl:DatatypeProperty ; rdfs:domain ex:Policy ; rdfs:range xsd:date .
+ex:ticketId      a owl:DatatypeProperty ; rdfs:domain ex:SupportTicket ; rdfs:range xsd:string .
+ex:category      a owl:DatatypeProperty ; rdfs:domain ex:SupportTicket ; rdfs:range xsd:string .
+ex:ticketCategory a owl:DatatypeProperty ; rdfs:domain ex:Application ; rdfs:range xsd:string ;
+    rdfs:comment "Default ticket category for problems with this application." .
+ex:snapshotDate  a owl:DatatypeProperty ;
+    rdfs:comment "Date the graph snapshot was taken. Live status must come from the authoritative tool." .

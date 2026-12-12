@@ -1,0 +1,10 @@
+PREFIX ex: <https://example.org/itops#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?assetId ?deviceClass ?department WHERE {
+  ?emp ex:employeeId ?employeeId ;
+       ex:belongsTo/ex:title ?department ;
+       ex:owns ?device .
+  ?device ex:assetId ?assetId ;
+          rdf:type ?deviceClass .
+}
+ORDER BY ?assetId

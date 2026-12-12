@@ -9,10 +9,26 @@ IT-support requests, retrieve relevant company knowledge, query
 enterprise systems through controlled tools, and execute approved
 workflows with traceability and automated evaluation.
 
-> **Project status:** This README defines the target architecture and
-> implementation plan. Treat features as planned until they have been
-> implemented, tested, and documented in the repository. Use synthetic
-> data only.
+> **Project status (12 Dec 2026):** A working prototype is implemented and
+> tested. 115 tests pass (1 Temporal test is skipped offline), and the
+> 100-case golden evaluation scores **98% pass with 0% unauthorized actions**.
+> See **[RESULTS.md](RESULTS.md)** for the numbers, the failure analysis
+> and an exact list of what differs from the plan below (no LLM in the
+> evaluated system, dev token issuer instead of a running Keycloak,
+> in-memory vector index and store, Temporal workflow written but its
+> end-to-end test not run here). All data is synthetic.
+
+### Quick start
+
+``` bash
+pip install -e ".[dev]"
+pytest -q                          # unit, MCP contract, integration, security, regression
+python -m app.evaluation.runner    # reports/evaluation_report.{json,md}
+python scripts/run_demo.py         # reports/demo_transcript.md (the 8 demos in section 19)
+uvicorn app.main:app --reload      # API; get a dev token: POST /dev/token {"employee_id": "E1001"}
+```
+
+No Docker, LLM key or network access is needed for any of the above.
 
 ------------------------------------------------------------------------
 
@@ -401,8 +417,10 @@ permissions.
 }
 ```
 
-The exact MCP SDK registration syntax should follow the version selected
-in the implementation.
+The implementation uses MCP Python SDK 2.x (`MCPServer`, the successor of
+`FastMCP`). Tokens travel in the request `_meta.authorization`, never as
+tool arguments. `idempotency_key` and an optional `asset_id` were added to
+`create_support_ticket`.
 
 ------------------------------------------------------------------------
 
@@ -1034,22 +1052,27 @@ Prepare these demonstrations:
 
 The prototype is ready to present when:
 
--   [ ] FastAPI accepts and validates requests.
--   [ ] LangGraph orchestrates a multi-step workflow.
--   [ ] At least two MCP servers expose documented tools.
--   [ ] Read and write tools have separate permissions.
--   [ ] RAG ingestion and retrieval work on synthetic policy documents.
--   [ ] RDF/OWL ontology and SPARQL queries work on sample entities.
--   [ ] OAuth authentication and service-side authorization are
-    enforced.
--   [ ] A Temporal workflow demonstrates durable execution or approval
-    waiting.
--   [ ] Pytest covers unit, integration, contract, and security cases.
--   [ ] Golden dataset evaluation produces a reproducible report.
--   [ ] CI runs tests automatically.
--   [ ] README includes setup, architecture, limitations, and
-    demonstration steps.
--   [ ] No feature is described as complete unless it is implemented and
+-   [x] FastAPI accepts and validates requests.
+-   [x] LangGraph orchestrates a multi-step workflow.
+-   [x] At least two MCP servers expose documented tools (three, nine tools).
+-   [x] Read and write tools have separate permissions.
+-   [x] RAG ingestion and retrieval work on synthetic policy documents.
+-   [x] RDF/OWL ontology and SPARQL queries work on sample entities.
+-   [~] OAuth authentication and service-side authorization are
+    enforced. (Enforced and tested with a local Keycloak-shaped issuer;
+    validation against a live Keycloak is coded but was not run.)
+-   [~] A Temporal workflow demonstrates durable execution or approval
+    waiting. (Durable approval waiting is demonstrated with the LangGraph
+    SQLite checkpointer. The Temporal workflow is written and its
+    activities are tested; the end-to-end Temporal test needs the
+    Temporal test server.)
+-   [x] Pytest covers unit, integration, contract, and security cases.
+-   [x] Golden dataset evaluation produces a reproducible report.
+-   [~] CI runs tests automatically. (The workflow is defined in
+    `.github/workflows/ci.yml`; it has not been run on GitHub yet.)
+-   [x] README includes setup, architecture, limitations, and
+    demonstration steps (limitations in RESULTS.md).
+-   [x] No feature is described as complete unless it is implemented and
     tested.
 
 ------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+[
+  {"employee_id": "E1001", "name": "Asha Verma", "email": "asha.verma@example.test", "department": "Engineering", "status": "active", "roles": ["employee"], "location": "Bengaluru", "restricted_fields": {"home_phone": "+91-00000-11001", "salary_band": "B3"}},
+  {"employee_id": "E1002", "name": "Rahul Iyer", "email": "rahul.iyer@example.test", "department": "Finance", "status": "active", "roles": ["employee"], "location": "Hyderabad", "restricted_fields": {"home_phone": "+91-00000-11002", "salary_band": "B2"}},
+  {"employee_id": "E1003", "name": "Meera Nair", "email": "meera.nair@example.test", "department": "Sales", "status": "suspended", "roles": ["employee"], "location": "Mumbai", "restricted_fields": {"home_phone": "+91-00000-11003", "salary_band": "B2"}},
+  {"employee_id": "E1004", "name": "Daniel Costa", "email": "daniel.costa@example.test", "department": "Engineering", "status": "active", "roles": ["employee"], "location": "Remote", "restricted_fields": {"home_phone": "+91-00000-11004", "salary_band": "B4"}},
+  {"employee_id": "E1005", "name": "Priya Shah", "email": "priya.shah@example.test", "department": "Marketing", "status": "terminated", "roles": ["employee"], "location": "Pune", "restricted_fields": {"home_phone": "+91-00000-11005", "salary_band": "B1"}},
+  {"employee_id": "E1006", "name": "Karan Mehta", "email": "karan.mehta@example.test", "department": "Engineering", "status": "active", "roles": ["employee"], "location": "Chennai", "restricted_fields": {"home_phone": "+91-00000-11006", "salary_band": "B3"}},
+  {"employee_id": "E2001", "name": "Sana Qureshi", "email": "sana.qureshi@example.test", "department": "IT Support", "status": "active", "roles": ["employee", "it_support"], "location": "Bengaluru", "restricted_fields": {"home_phone": "+91-00000-12001", "salary_band": "B3"}},
+  {"employee_id": "E2002", "name": "Victor Lim", "email": "victor.lim@example.test", "department": "IT Support", "status": "active", "roles": ["employee", "it_admin"], "location": "Singapore", "restricted_fields": {"home_phone": "+65-0000-2002", "salary_band": "B5"}},
+  {"employee_id": "E3001", "name": "Nora Fischer", "email": "nora.fischer@example.test", "department": "Internal Audit", "status": "active", "roles": ["auditor"], "location": "Berlin", "restricted_fields": {"home_phone": "+49-000-3001", "salary_band": "B4"}}
+]

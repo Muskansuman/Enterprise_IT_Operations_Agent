@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-operations-agent"
+version = "0.1.0"
+description = "Agentic IT-support workflow prototype: LangGraph, MCP, hybrid RAG, RDF/OWL, OAuth 2.0, Temporal, Pytest"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+  "langgraph>=1.0",
+  "langgraph-checkpoint-sqlite>=3.0",
+  "mcp>=2.0",
+  "rdflib>=7.0",
+  "rank-bm25>=0.2.2",
+  "scikit-learn>=1.4",
+  "numpy>=1.26",
+  "pyjwt[crypto]>=2.8",
+  "jsonschema>=4.21",
+  "temporalio>=1.7",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5"]
+embeddings = ["sentence-transformers>=3.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "temporal: needs a Temporal test server (downloaded on first use)",
+  "slow: runs the full golden evaluation",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

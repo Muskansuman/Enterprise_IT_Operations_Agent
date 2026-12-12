@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/itops#>
+SELECT ?oldPolicyId ?newPolicyId WHERE {
+  ?new ex:supersedes ?old .
+  ?new ex:policyId ?newPolicyId .
+  ?old ex:policyId ?oldPolicyId .
+}
